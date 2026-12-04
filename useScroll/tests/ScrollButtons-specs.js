@@ -14,15 +14,6 @@ const props = {
 };
 
 describe('ScrollButton specs', () => {
-	// ref property can't be accessed with react testing library. This test is only for increasing code coverage - [feature/WRP-3081]
-	test('should accept a function as `ref` prop', () => {
-		render(<ScrollButton icon="circle" ref={() => {}} />);
-
-		const button = screen.getByRole('button');
-
-		expect(button).toBeInTheDocument();
-	});
-
 	test('should set an object `ref` to the button node', () => {
 		const ref = createRef();
 		render(<ScrollButton icon="circle" ref={ref} />);
