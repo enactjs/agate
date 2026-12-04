@@ -1,14 +1,12 @@
-import {WithRef} from '@enact/core/internal/WithRef';
+import {getFragmentHostNode} from '@enact/core/internal/fragmentHost';
 import kind from '@enact/core/kind';
 import ForwardRef from '@enact/ui/ForwardRef';
 import PropTypes from 'prop-types';
-import {useRef} from 'react';
+import {Fragment, useCallback} from 'react';
 
 import Button from '../Button';
 
 import css from './Scrollbar.module.less';
-
-const ButtonWithRef = WithRef(Button);
 
 /**
  * A {@link agate/Button.Button|Button} used within
@@ -87,31 +85,29 @@ const ScrollButtonBase = kind({
 	render: ({forwardRef, ...rest}) => {
 		delete rest.active;
 
+		// A Fragment ref gives a FragmentInstance. Scrollbar compares and focuses the button node
+		// itself, so pass on the Button's host node instead.
 		// eslint-disable-next-line react-hooks/rules-of-hooks
-		const clientSiblingRef = useRef();
+		const setFragmentRef = useCallback((fragment) => {
+			const node = getFragmentHostNode(fragment);
 
-		let calculatedForwardRef = () => {
 			// Safely handle old ref functions and new ref objects
-			switch (typeof forwardRef) {
-				case 'object':
-					forwardRef.current = clientSiblingRef.current;
-					break;
-				case 'function':
-					forwardRef(clientSiblingRef.current);
-					break;
+			if (typeof forwardRef === 'function') {
+				forwardRef(node);
+			} else if (forwardRef) {
+				forwardRef.current = node;
 			}
-		};
+		}, [forwardRef]);
 
 		return (
-			<ButtonWithRef
-				{...rest}
-				backgroundOpacity="transparent"
-				css={css}
-				outermostRef={clientSiblingRef}
-				ref={calculatedForwardRef}
-				referrerName="Button"
-				size="small"
-			/>
+			<Fragment ref={setFragmentRef}>
+				<Button
+					{...rest}
+					backgroundOpacity="transparent"
+					css={css}
+					size="small"
+				/>
+			</Fragment>
 		);
 	}
 });

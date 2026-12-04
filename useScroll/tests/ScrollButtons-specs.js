@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
 import {act, render, renderHook, screen} from '@testing-library/react';
+import {createRef} from 'react';
 
 import {ScrollButton} from '../ScrollButton';
 import useScrollButtons from '../ScrollButtons';
@@ -13,13 +14,32 @@ const props = {
 };
 
 describe('ScrollButton specs', () => {
-	// ref property can't be accessed with react testing library. This test is only for increasing code coverage - [feature/WRP-3081]
-	test('should accept a function as `ref` prop', () => {
-		render(<ScrollButton icon="circle" ref={() => {}} />);
+	test('should set an object `ref` to the button node', () => {
+		const ref = createRef();
+		render(<ScrollButton icon="circle" ref={ref} />);
 
-		const button = screen.getByRole('button');
+		const expected = screen.getByRole('button');
+		const actual = ref.current;
 
-		expect(button).toBeInTheDocument();
+		expect(actual).toBe(expected);
+	});
+
+	test('should call a function `ref` with the button node', () => {
+		const ref = jest.fn();
+		render(<ScrollButton icon="circle" ref={ref} />);
+
+		const expected = screen.getByRole('button');
+
+		expect(ref).toHaveBeenLastCalledWith(expected);
+	});
+
+	test('should clear the `ref` on unmount', () => {
+		const ref = createRef();
+		const {unmount} = render(<ScrollButton icon="circle" ref={ref} />);
+
+		unmount();
+
+		expect(ref.current).toBeNull();
 	});
 });
 
