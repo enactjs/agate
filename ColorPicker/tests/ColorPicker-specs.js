@@ -83,11 +83,11 @@ describe('ColorPicker', () => {
 		// Now click on blue color
 		await user.click(screen.getByLabelText('blue'));
 
-		const expected = 'blue';
 		const actual = screen.getAllByRole('button')[0].children[1].children[0];
 
 		expect(actual).toHaveClass('colorSwatch');
-		expect(actual).toHaveStyle({'background-color': expected});
+		// CSS color values may be normalized to rgb format
+		expect(actual).toHaveStyle({'background-color': 'rgb(0, 0, 255)'});
 	});
 
 	test('should emit an onChange event when changing hue', async () => {
