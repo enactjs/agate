@@ -171,7 +171,7 @@ const StorybookDecorator = (story, config) => {
 	let {globals} = config;
 	let accent = globals.accent, highlight = globals.highlight;
 	const showAllSkins = JSON.parse(globals['show all skins']);
-	const componentName = config.kind.replace(/^([^/]+)\//, '');
+	const componentName = config.title.replace(/^([^/]+)\//, '');
 
 	// NOTE: 'config' object is not extensible
 	const hasInfoText = config.parameters && config.parameters.info && config.parameters.info.text;
@@ -184,7 +184,7 @@ const StorybookDecorator = (story, config) => {
 
 	return (
 		<Theme
-			title={componentName === config.name ? `${config.kind}`.replace(/\//g, ' ').trim() : `${componentName} ${config.name}`}
+			title={componentName === config.name ? `${config.title}`.replace(/\//g, ' ').trim() : `${componentName} ${config.name}`}
 			description={hasInfoText ? config.parameters.info.text : null}
 			locale={localeFromURL || globals.locale}
 			skin={showAllSkins ? skins['Gallium'] : skinFromURL || globals.skin}
