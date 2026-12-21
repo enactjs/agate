@@ -52,7 +52,8 @@ class MediaPlayerInterface {
 	}
 
 	async source () {
-		return (await $(this.selector + '>audio>source')).getAttribute('src');
+		const src = await (await $(this.selector + '>audio>source')).getAttribute('src');
+		return src.split('/').pop();
 	}
 }
 
