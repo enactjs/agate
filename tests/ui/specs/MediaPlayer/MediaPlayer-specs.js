@@ -29,16 +29,16 @@ describe('MediaPlayer', function () {
 		});
 
 		it('should play next media on nextButton click', async function () {
-			expect(await mediaPlayerDefault.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerDefault.source()).toBe('tone1.wav');
 
 			await mediaPlayerDefault.nextButton.click();
 			await Page.waitForPlayMedia(mediaPlayerDefault);
 
-			expect(await mediaPlayerDefault.source()).toBe('https://sampleswap.org/mp3/artist/78152/HiatusManJBanner_Show-Stopper-160.mp3');
+			expect(await mediaPlayerDefault.source()).toBe('tone2.wav');
 		});
 
 		it('should repeat current media on nextButton click when repeatButton is active', async function () {
-			expect(await mediaPlayerDefault.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerDefault.source()).toBe('tone1.wav');
 
 			await mediaPlayerDefault.repeatButton.click();
 			// Check if "repeat one" is active
@@ -47,7 +47,7 @@ describe('MediaPlayer', function () {
 			await mediaPlayerDefault.nextButton.click();
 			await Page.waitForPlayMedia(mediaPlayerDefault);
 
-			expect(await mediaPlayerDefault.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerDefault.source()).toBe('tone1.wav');
 		});
 
 		describe('5-way', function () {
@@ -118,12 +118,12 @@ describe('MediaPlayer', function () {
 		});
 
 		it('should not play next media on nextButton click', async function () {
-			expect(await mediaPlayerDisabled.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerDisabled.source()).toBe('tone1.wav');
 
 			mediaPlayerDisabled.nextButton.click();
 			await Page.delay(1000);
 
-			expect(await mediaPlayerDisabled.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerDisabled.source()).toBe('tone1.wav');
 		});
 
 		describe('5-way', function () {
@@ -191,12 +191,12 @@ describe('MediaPlayer', function () {
 		});
 
 		it('should play next media on nextButton click', async function () {
-			expect(await mediaPlayerSpotlightDisabled.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerSpotlightDisabled.source()).toBe('tone1.wav');
 
 			await mediaPlayerSpotlightDisabled.nextButton.click();
 			await Page.waitForPlayMedia(mediaPlayerSpotlightDisabled);
 
-			expect(await mediaPlayerSpotlightDisabled.source()).toBe('https://sampleswap.org/mp3/artist/78152/HiatusManJBanner_Show-Stopper-160.mp3');
+			expect(await mediaPlayerSpotlightDisabled.source()).toBe('tone2.wav');
 		});
 
 		describe('5-way', function () {
@@ -233,16 +233,16 @@ describe('MediaPlayer', function () {
 			await mediaPlayerTiny.playButton.click();
 			await Page.waitForPlayMedia(mediaPlayerTiny);
 
-			expect((mediaPlayerTiny.knob.getCSSProperty('left')).value).not.toBe('0px');
+			expect((await mediaPlayerTiny.knob.getCSSProperty('left')).value).not.toBe('0px');
 		});
 
 		it('should play next media on nextButton click', async function () {
-			expect(await mediaPlayerTiny.source()).toBe('https://sampleswap.org/mp3/artist/254731/BossPlayer_Your-Right-Here-160.mp3');
+			expect(await mediaPlayerTiny.source()).toBe('tone1.wav');
 
 			await mediaPlayerTiny.nextButton.click();
 			await Page.waitForPlayMedia(mediaPlayerTiny);
 
-			expect(await mediaPlayerTiny.source()).toBe('https://sampleswap.org/mp3/artist/78152/HiatusManJBanner_Show-Stopper-160.mp3');
+			expect(await mediaPlayerTiny.source()).toBe('tone2.wav');
 		});
 
 		describe('5-way', function () {
