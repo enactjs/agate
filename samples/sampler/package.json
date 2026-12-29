@@ -25,7 +25,7 @@
     "@enact/core": "^5.7.1",
     "@enact/i18n": "^5.7.1",
     "@enact/spotlight": "^5.7.1",
-    "@enact/storybook-utils": "^8.1.0",
+    "@enact/storybook-utils": "github:enactjs/storybook-utils#feature/NXT-22329",
     "@enact/ui": "^5.7.1",
     "@github-ui/storybook-addon-performance-panel": "^2.1.0",
     "@storybook/react-webpack5": "11.1.2",
