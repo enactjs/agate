@@ -1,6 +1,6 @@
 import {cap} from '@enact/core/util';
 import {configureActions} from '@enact/storybook-utils/addons/actions';
-import {getBooleanType, getObjectType} from '@enact/storybook-utils/addons/controls';
+import {getBooleanType, getGlobals, getObjectType} from '@enact/storybook-utils/addons/controls';
 import {createPseudoStateFocusBridge} from '@enact/storybook-utils/decorators';
 
 import ThemeEnvironment from '../src/ThemeEnvironment';
@@ -53,11 +53,6 @@ export const parameters = {
 	controls: {
 		disableSaveFromUI: true
 	},
-	options: {
-		storySort: {
-			method: 'alphabetical'
-		}
-	},
 	pseudo: {
 		rootSelector: 'body'
 	},
@@ -68,11 +63,18 @@ export const parameters = {
 	}
 };
 
-export const globalTypes = {
+const globals = getGlobals({
 	'locale': getObjectType('locale', 'en-US', locales),
 	'night mode': getBooleanType('night mode'),
 	'show all skins': getBooleanType('show all skins'),
-	'skin': getObjectType('skins', 'gallium', skins),
+	'skin': getObjectType('skins', 'gallium', skins)
+});
+
+export const globalTypes = globals.globalTypes;
+
+// Values for the toolbar tools registered in `custom-addon`
+export const initialGlobals = {
+	...globals.initialGlobals,
 	'accent': '#8B7EFE',
 	'highlight': '#E16253',
 	'default skin styles': false

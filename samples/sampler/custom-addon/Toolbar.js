@@ -1,34 +1,21 @@
 import {useGlobals} from 'storybook/manager-api';
-import {WithTooltip, TooltipLinkList} from 'storybook/internal/components';
+import {PopoverProvider} from 'storybook/internal/components';
 import React, {memo} from 'react';
 
 import ColorPicker from './ColorPicker.js';
 import DefaultSkinToolbarTab from './DefaultSkinToolbarTab.js';
 import ToolbarTab from './ToolbarTab.js';
 
-const getToolTipLink = (colorPickerType, isColorPicker) => {
-	if (isColorPicker) {
-		return {
-			center: React.createElement(ColorPicker, {colorPickerType: colorPickerType}),
-			id: colorPickerType,
-			key: colorPickerType,
-			name: colorPickerType,
-			title: true
-		};
-	}
-};
-
-const getColorPickerTab = (defaultSkins, isColorPicker, toolbarParamKey) => {
-	const toolTipLink = [getToolTipLink(toolbarParamKey, isColorPicker)];
-
+const getColorPickerTab = (defaultSkins, toolbarParamKey) => {
 	if (defaultSkins) return null;
 	return React.createElement(
-		WithTooltip,
+		PopoverProvider,
 		{
-			closeOnOutsideClick: true,
-			placement: "top",
-			tooltip: () => React.createElement(TooltipLinkList, {links: toolTipLink}), //eslint-disable-line
-			trigger: "click"
+			ariaLabel: toolbarParamKey,
+			placement: 'top',
+			popover: React.createElement(ColorPicker, {colorPickerType: toolbarParamKey}),
+			// the native color input draws outside the popover box
+			scrollable: false
 		},
 		React.createElement(ToolbarTab, {toolbarParamKey: toolbarParamKey})
 	);
@@ -36,7 +23,7 @@ const getColorPickerTab = (defaultSkins, isColorPicker, toolbarParamKey) => {
 
 const getToolbarComponent = (globals, isColorPicker, toolbarParamKey) => {
 	if (isColorPicker) {
-		return getColorPickerTab(globals['default skin styles'], isColorPicker, toolbarParamKey);
+		return getColorPickerTab(globals['default skin styles'], toolbarParamKey);
 	}
 
 	if (globals['show all skins'] === "true") return null;
